@@ -52,6 +52,14 @@ svg.i { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor;
 .wordmark { font: 700 19px/1 var(--font); letter-spacing: -.02em; white-space: nowrap; }
 .wordmark .slash { display: inline-block; height: .71em; width: .39em; margin-right: .06em; vertical-align: baseline; fill: currentColor; }
 
+/* ── thinking orb (libraries.dev/orbs) with its label ─────────────────────── */
+.orb-status { display: inline-flex; align-items: center; gap: 9px; color: var(--dim); white-space: nowrap; }
+.orb-status canvas { flex: none; }
+.orb-64 { gap: 14px; font-size: 14px; letter-spacing: -.01em; }
+.hero-orb { margin: 0 0 22px -6px; }
+.auth-orb { margin-bottom: 14px; }
+.split-hd { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
 /* ── buttons ───────────────────────────────────────────────────────────────── */
 .circle { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--field);
   color: var(--ink); cursor: pointer; text-decoration: none; padding: 0; flex: none; }

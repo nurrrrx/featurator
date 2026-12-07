@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { OrbStatus } from "@/components/orb";
 import { login } from "./actions";
 
 export function LoginForm({ next, supportEmail }: { next?: string; supportEmail: string }) {
@@ -9,6 +10,7 @@ export function LoginForm({ next, supportEmail }: { next?: string; supportEmail:
   return (
     <form action={action} className="form auth-form">
       <div>
+        <OrbStatus size={20} className="auth-orb" />
         <div className="micro">Sign in</div>
         <h1 className="h1">Log in to Featurator</h1>
         <p className="dim">Accounts are by invitation. Use the login your administrator gave you.</p>

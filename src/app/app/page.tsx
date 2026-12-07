@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OrbStatus } from "@/components/orb";
 import { requireUser } from "@/lib/dal";
 import { site } from "@/lib/site";
 
@@ -11,9 +12,12 @@ export default async function HomePage() {
 
   return (
     <div className="page">
-      <div className="page-hd">
-        <h1 className="title">Welcome, {first}</h1>
-        <p className="sub">Your knowledge graphs and knowledge bases, ready for your AI engines.</p>
+      <div className="page-hd split-hd">
+        <div>
+          <h1 className="title">Welcome, {first}</h1>
+          <p className="sub">Your knowledge graphs and knowledge bases, ready for your AI engines.</p>
+        </div>
+        <OrbStatus size={20} />
       </div>
 
       <section className="kpis" aria-label="At a glance">

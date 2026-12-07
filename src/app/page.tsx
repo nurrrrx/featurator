@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OrbStatus } from "@/components/orb";
 import { PublicFrame } from "@/components/public-frame";
 import { site } from "@/lib/site";
 
@@ -6,6 +7,7 @@ export default function Home() {
   return (
     <PublicFrame>
       <section className="hero">
+        <OrbStatus size={64} className="hero-orb" />
         <div className="micro">
           A product of <a href={site.parent.url}>{site.parent.name}</a>
         </div>
