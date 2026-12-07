@@ -187,16 +187,18 @@ export function KnowledgeGraph({
         b.vy -= (f * dy) / d;
       }
       const pad = 34;
+      const time = performance.now() / 1000;
       for (const n of ns) {
         // gravity scaled to the box, so the graph fills wide or tall areas alike
-        n.vx += (-(n.x - cx) / (w / 2)) * cfg.gx + rand(-0.04, 0.04);
-        n.vy += (-(n.y - cy) / (h / 2)) * cfg.gy + rand(-0.04, 0.04);
+        // a slow drift of its own for each node, instead of random shoves, so the graph breathes rather than trembles
+        n.vx += (-(n.x - cx) / (w / 2)) * cfg.gx + Math.sin(time * 0.5 + n.id * 1.7) * 0.012;
+        n.vy += (-(n.y - cy) / (h / 2)) * cfg.gy + Math.cos(time * 0.43 + n.id * 2.3) * 0.012;
         if (n.x < left + pad) n.vx += 0.8;
         if (n.x > W - pad) n.vx -= 0.8;
         if (n.y < pad) n.vy += 0.8;
         if (n.y > H - pad - 14) n.vy -= 0.8;
-        n.vx *= 0.8;
-        n.vy *= 0.8;
+        n.vx *= Math.pow(0.78, k);
+        n.vy *= Math.pow(0.78, k);
         const sp = Math.hypot(n.vx, n.vy);
         if (sp > 6) {
           n.vx *= 6 / sp;
@@ -282,7 +284,7 @@ export function KnowledgeGraph({
         ctx.stroke();
         if (!hub) {
           ctx.fillStyle = c.node;
-          ctx.fillRect(Math.round(n.x) - 1.5, Math.round(n.y) - 1.5, 3, 3);
+          ctx.fillRect(n.x - 1.5, n.y - 1.5, 3, 3);
         }
         const age = now - n.born;
         if (age < 1200) {
@@ -320,7 +322,7 @@ export function KnowledgeGraph({
           ctx.lineTo(tx, ty + 9);
           ctx.stroke();
           ctx.fillStyle = c.ink;
-          ctx.fillRect(Math.round(tx), Math.round(ty), Math.round(w), 18);
+          ctx.fillRect(tx, ty, w, 18);
           ctx.fillStyle = c.surface;
           ctx.fillText(text, tx + 6, ty + 9.5);
         }
