@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GraphTree } from "@/components/graph-tree";
+import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { Icon, Wordmark } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
@@ -32,7 +32,7 @@ export function PublicFrame({ crumb, children }: { crumb?: string; children: Rea
       </header>
       {crumb && (
         <div className="graph-band" aria-hidden="true">
-          <GraphTree density="compact" />
+          <KnowledgeGraph density="compact" />
         </div>
       )}
       <main className="pub-main">{children}</main>

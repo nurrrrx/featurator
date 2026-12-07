@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GraphTree } from "@/components/graph-tree";
+import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { Wordmark } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
@@ -24,7 +24,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <SiteFooter />
       </section>
       <aside className="auth-r graph-side" aria-hidden="true">
-        <GraphTree />
+        <KnowledgeGraph />
       </aside>
     </div>
   );

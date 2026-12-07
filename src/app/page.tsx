@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GraphTree } from "@/components/graph-tree";
+import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { OrbStatus } from "@/components/orb";
 import { PublicFrame } from "@/components/public-frame";
 import { site } from "@/lib/site";
@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <PublicFrame>
       <section className="graph-hero" aria-label={site.brand}>
-        <GraphTree reserveLeft={0.4} />
+        <KnowledgeGraph reserveLeft={0.4} />
         <div className="graph-card brackets">
           <OrbStatus size={64} className="card-orb" />
           <div className="micro">

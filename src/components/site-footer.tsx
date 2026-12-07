@@ -5,8 +5,8 @@ export function SiteFooter() {
   return (
     <footer className="site-foot">
       <span>
-        © 2026 {site.company}. {site.brand} is a product of{" "}
-        <a href={site.parent.url}>{site.parent.name}</a>.
+        {site.brand} is a product of <a href={site.parent.url}>{site.parent.name}</a>
+        <span className="copy"> · © 2026 {site.company}</span>
       </span>
       <nav aria-label="Legal">
         <Link href="/privacy">Privacy</Link>
