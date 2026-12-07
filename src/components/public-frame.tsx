@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { GraphTree } from "@/components/graph-tree";
 import { Icon, Wordmark } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
 
-// The public pages (home, privacy, terms): the platform's top bar and hairlines, no login needed.
+// The public pages (home, privacy, terms): the platform's top bar and hairlines, no login needed. Reading pages
+// (those with a crumb) get a slim band of the live graph under the bar.
 export function PublicFrame({ crumb, children }: { crumb?: string; children: React.ReactNode }) {
   return (
     <div className="pub">
@@ -28,6 +30,11 @@ export function PublicFrame({ crumb, children }: { crumb?: string; children: Rea
           </Link>
         </div>
       </header>
+      {crumb && (
+        <div className="graph-band" aria-hidden="true">
+          <GraphTree density="compact" />
+        </div>
+      )}
       <main className="pub-main">{children}</main>
       <SiteFooter />
     </div>

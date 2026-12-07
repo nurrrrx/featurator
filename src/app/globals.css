@@ -174,7 +174,7 @@ html.side-min .side-foot { justify-content: center; padding: 10px 0; }
 .err { margin: 0; padding: 8px 11px; color: var(--neg); background: var(--neg-bg); font-size: 11.5px; }
 .note { margin: 0; padding: 8px 11px; color: var(--warn); background: var(--warn-bg); font-size: 11.5px; }
 
-/* ── login: the form on the left, the tesseract on the right ──────────────── */
+/* ── login: the form on the left, the live graph on the right ──────────────── */
 .auth { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .auth-l { display: flex; flex-direction: column; min-height: 100vh; border-right: 1px solid var(--line); }
 .auth-top { height: 56px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid var(--line); }
@@ -214,6 +214,33 @@ html.side-min .side-foot { justify-content: center; padding: 10px 0; }
 .site-foot a { color: var(--dim); text-decoration: none; }
 .site-foot a:hover { color: var(--ink); text-decoration: underline; }
 
+/* ── the live graph (public pages) ─────────────────────────────────────────── */
+.graph-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.graph-hero { position: relative; min-height: max(540px, calc(100vh - 56px - 46px - 96px)); display: flex; align-items: center;
+  border-bottom: 1px solid var(--line); overflow: hidden; }
+.graph-card { position: relative; z-index: 2; width: min(460px, calc(100% - 48px)); margin: 48px 0 48px max(24px, 4vw); padding: 24px 26px 26px; }
+.graph-card .display { margin-top: 8px; }
+.graph-card .lede { margin: 14px 0 22px; }
+.card-orb { margin: 0 0 18px -4px; }
+.graph-side { background: var(--surface); }
+.graph-band { position: relative; height: 150px; border-bottom: 1px solid var(--line); overflow: hidden; }
+/* corner brackets and a dotted inner rule, as on a HUD panel */
+.brackets {
+  --bk: var(--dim);
+  background:
+    linear-gradient(var(--bk), var(--bk)) top left / 12px 1px no-repeat,
+    linear-gradient(var(--bk), var(--bk)) top left / 1px 12px no-repeat,
+    linear-gradient(var(--bk), var(--bk)) top right / 12px 1px no-repeat,
+    linear-gradient(var(--bk), var(--bk)) top right / 1px 12px no-repeat,
+    linear-gradient(var(--bk), var(--bk)) bottom left / 12px 1px no-repeat,
+    linear-gradient(var(--bk), var(--bk)) bottom left / 1px 12px no-repeat,
+    linear-gradient(var(--bk), var(--bk)) bottom right / 12px 1px no-repeat,
+    linear-gradient(var(--bk), var(--bk)) bottom right / 1px 12px no-repeat,
+    var(--surface);
+  outline: 1px dotted var(--rule);
+  outline-offset: -6px;
+}
+
 /* ── small screens ────────────────────────────────────────────────────────── */
 @media (max-width: 860px) {
   :root { --side-w: 56px; }
@@ -230,6 +257,8 @@ html.side-min .side-foot { justify-content: center; padding: 10px 0; }
   .split .aside { border-left: 0; border-top: 1px solid var(--line); }
   .auth { grid-template-columns: minmax(0, 1fr); }
   .auth-r { display: none; }
+  .graph-hero .graph-canvas { opacity: .45; }
+  .graph-card { margin: 32px auto; }
   .auth-l { border-right: 0; }
   .display { font-size: 38px; }
   .pub-bar .logo { width: auto; padding: 0 14px; border-right: 0; }

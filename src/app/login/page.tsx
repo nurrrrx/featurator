@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { GraphTree } from "@/components/graph-tree";
 import { Wordmark } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
-import tesseract from "@/assets/tesseract.png";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Log in" };
@@ -24,8 +23,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         </div>
         <SiteFooter />
       </section>
-      <aside className="auth-r" aria-hidden="true">
-        <Image src={tesseract} alt="" preload sizes="50vw" className="auth-img" />
+      <aside className="auth-r graph-side" aria-hidden="true">
+        <GraphTree />
       </aside>
     </div>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GraphTree } from "@/components/graph-tree";
 import { OrbStatus } from "@/components/orb";
 import { PublicFrame } from "@/components/public-frame";
 import { site } from "@/lib/site";
@@ -6,23 +7,26 @@ import { site } from "@/lib/site";
 export default function Home() {
   return (
     <PublicFrame>
-      <section className="hero">
-        <OrbStatus size={64} className="hero-orb" />
-        <div className="micro">
-          A product of <a href={site.parent.url}>{site.parent.name}</a>
-        </div>
-        <h1 className="display">{site.brand}</h1>
-        <p className="lede">
-          {site.brand} creates knowledge graphs and knowledge bases for AI Engines. Accounts are by invitation and are
-          set up by your administrator.
-        </p>
-        <div className="row">
-          <Link className="btn primary lg" href="/login">
-            Log in
-          </Link>
-          <a className="btn lg" href={`mailto:${site.supportEmail}`}>
-            Contact us
-          </a>
+      <section className="graph-hero" aria-label={site.brand}>
+        <GraphTree reserveLeft={0.4} />
+        <div className="graph-card brackets">
+          <OrbStatus size={32} className="card-orb" />
+          <div className="micro">
+            A product of <a href={site.parent.url}>{site.parent.name}</a>
+          </div>
+          <h1 className="display">{site.brand}</h1>
+          <p className="lede">
+            {site.brand} creates knowledge graphs and knowledge bases for AI Engines. Accounts are by invitation and are
+            set up by your administrator.
+          </p>
+          <div className="row">
+            <Link className="btn primary lg" href="/login">
+              Log in
+            </Link>
+            <a className="btn lg" href={`mailto:${site.supportEmail}`}>
+              Contact us
+            </a>
+          </div>
         </div>
       </section>
       <section className="cells" aria-label="What Featurator makes">
