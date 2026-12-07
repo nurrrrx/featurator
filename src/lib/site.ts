@@ -8,6 +8,6 @@ export const site = {
   supportEmail: "nurrrrx@yahoo.com",
   // The date the privacy policy and terms took effect. Update it whenever their wording changes.
   policiesEffective: "December 7, 2026",
-  // The thinking orb (libraries.dev/orbs): its animation and the word beside it.
-  orb: { state: "solving", label: "Solving…" },
+  // The thinking orb (libraries.dev/orbs): which animation. Shown without a label.
+  orb: { state: "connecting" },
 } as const;

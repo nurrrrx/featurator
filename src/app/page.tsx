@@ -10,7 +10,7 @@ export default function Home() {
       <section className="graph-hero" aria-label={site.brand}>
         <GraphTree reserveLeft={0.4} />
         <div className="graph-card brackets">
-          <OrbStatus size={32} className="card-orb" />
+          <OrbStatus size={64} className="card-orb" />
           <div className="micro">
             A product of <a href={site.parent.url}>{site.parent.name}</a>
           </div>

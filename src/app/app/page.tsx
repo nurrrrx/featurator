@@ -17,7 +17,7 @@ export default async function HomePage() {
           <h1 className="title">Welcome, {first}</h1>
           <p className="sub">Your knowledge graphs and knowledge bases, ready for your AI engines.</p>
         </div>
-        <OrbStatus size={20} />
+        <OrbStatus size={64} />
       </div>
 
       <section className="kpis" aria-label="At a glance">
